@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quantum Materials Lab</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-deep: #020203;
+        --cyan-glow: #00f0ff;
+        --purple-glow: #bf00ff;
+      }
+
+      body {
+        font-family: 'Outfit', sans-serif;
+        background-color: var(--bg-deep);
+        color: #e2e8f0;
+        overflow-x: hidden;
+        height: 100vh;
+      }
+
+      h1, h2, h3, h4, .font-tech {
+        font-family: 'Rajdhani', sans-serif;
+      }
+
+      /* Cinematic Noise Overlay */
+      .bg-noise {
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 50;
+      }
+
+      /* Starfield Background */
+      .star-field {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+          radial-gradient(1px 1px at 10% 10%, rgba(255,255,255,0.3) 1px, transparent 0),
+          radial-gradient(1px 1px at 20% 40%, rgba(255,255,255,0.3) 1px, transparent 0),
+          radial-gradient(2px 2px at 40% 60%, rgba(255,255,255,0.2) 1px, transparent 0),
+          radial-gradient(1px 1px at 60% 30%, rgba(255,255,255,0.3) 1px, transparent 0),
+          radial-gradient(2px 2px at 80% 80%, rgba(255,255,255,0.2) 1px, transparent 0);
+        background-size: 500px 500px;
+        z-index: -2;
+        opacity: 0.4;
+      }
+
+      /* Animated Hexagonal Floor */
+      .hex-grid {
+        position: fixed;
+        bottom: -40%;
+        left: -50%;
+        width: 200%;
+        height: 120%;
+        background-image: 
+          radial-gradient(circle at center, rgba(0, 240, 255, 0.04) 0, transparent 65%),
+          linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+        background-size: 100% 100%, 60px 60px, 60px 60px;
+        transform: perspective(800px) rotateX(70deg);
+        animation: grid-move 30s linear infinite;
+        mask-image: linear-gradient(to top, black 10%, transparent 90%);
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      @keyframes grid-move {
+        0% { transform: perspective(800px) rotateX(70deg) translateY(0); }
+        100% { transform: perspective(800px) rotateX(70deg) translateY(60px); }
+      }
+
+      /* Chamfered Edge Utility */
+      .clip-tech {
+        clip-path: polygon(
+          12px 0, 100% 0, 
+          100% calc(100% - 12px), calc(100% - 12px) 100%, 
+          0 100%, 0 12px
+        );
+      }
+      
+      .clip-tag {
+        clip-path: polygon(
+           0 0, 100% 0, 100% 100%, 10px 100%, 0 calc(100% - 10px)
+        );
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar { width: 5px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+      ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
+      
+      /* Animation Utilities */
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+      }
+      .animate-float { animation: float 8s ease-in-out infinite; }
+      
+      @keyframes pulse-ring {
+         0% { transform: scale(0.8); opacity: 0; }
+         50% { opacity: 0.5; }
+         100% { transform: scale(1.3); opacity: 0; }
+      }
+      .animate-pulse-ring { animation: pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react": "https://esm.sh/react@^19.2.3",
+        "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+        "recharts": "https://esm.sh/recharts@^3.6.0",
+        "@google/genai": "https://esm.sh/@google/genai@^1.33.0"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="antialiased selection:bg-cyan-500/30 selection:text-white">
+    <div class="bg-noise"></div>
+    <div class="star-field"></div>
+    <div class="hex-grid"></div>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
